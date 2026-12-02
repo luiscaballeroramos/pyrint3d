@@ -1,61 +1,63 @@
 # Pyrint3D
 
-Aplicación personal para registrar impresiones 3D, aprender de los resultados y
-recibir ayuda para diagnosticar problemas. La idea es complementar Orca Slicer y
-las demás herramientas, no sustituirlas.
+Aplicación personal local para registrar impresiones 3D, comparar intentos y
+diagnosticar problemas. Complementa Orca Slicer; no lo sustituye.
 
-## Objetivo
+## Alcance inicial
 
-Centralizar el contexto de cada impresión —archivos, impresora, material,
-ajustes, fotos y evaluación— para poder comparar intentos y decidir qué probar
-después. El registro debe ser rápido y las recomendaciones deben explicar sus
-motivos, su incertidumbre y cómo comprobar si han funcionado.
+- Proyectos e intentos con impresora, material, ajustes y archivos.
+- Evaluación con notas, fotos y etiquetas de problemas.
+- Historial y comparación de intentos.
+- Diagnóstico con reglas e historial; seguimiento de pruebas y resultados.
 
-## Flujo principal
+Registrar debe ser rápido. Las recomendaciones explican motivos e incertidumbre;
+la persona decide los cambios. Los originales y perfiles no se modifican automáticamente.
 
-1. Crear un proyecto para una pieza o modelo.
-2. Registrar cada intento con sus archivos, configuración y material.
-3. Añadir fotos y una evaluación, tanto si salió bien como si hubo problemas.
-4. Comparar intentos y cambios.
-5. Si algo falla, recibir hipótesis y una prueba siguiente; registrar el resultado.
+## Tecnología inicial
 
-## Alcance inicial propuesto
+La base es una aplicación web local en Python y Streamlit. Por ahora muestra
+una pantalla vacía; el registro, el acceso móvil y las fotos están pendientes.
 
-- Fichas de proyectos e intentos de impresión.
-- Registro de impresora, filamento, ajustes y archivos asociados.
-- Evaluación mediante notas, fotos y etiquetas de problemas.
-- Comparación entre intentos.
-- Asistente de diagnóstico que use el contexto disponible y el historial.
-- Registro de recomendaciones probadas y sus resultados.
+La aplicación utiliza el componente de distribución del proyecto independiente
+`streamlit-template`, incluido en el espacio de trabajo. Se instala como
+dependencia desde la carpeta hermana. Añadirla al espacio de trabajo no la
+instala por sí solo; después de cambiar la plantilla hay que volver a instalar
+las dependencias y reiniciar la aplicación para aplicar los cambios.
 
-Al principio, la personalización se basará en el historial y en reglas o
-conocimiento de diagnóstico; no se presupone entrenar una IA propia.
+## Preparación y ejecución en Windows
 
-## Principios
+Se necesita Python 3.10 o posterior y los repositorios `pyrint3d` y
+`streamlit-template` en carpetas hermanas. Abre una terminal en la carpeta
+`pyrint3d` y ejecuta:
 
-- Conservar los archivos originales y no modificar perfiles o G-code por cuenta
-  propia.
-- No presentar una hipótesis como una solución garantizada.
-- Favorecer pruebas sencillas que permitan entender qué cambio produjo el
-  resultado.
-- Mantener bajo el esfuerzo necesario para registrar una impresión.
-- Diseñar alrededor del flujo actual con Orca Slicer; importar automáticamente
-  datos se investigará según los formatos disponibles.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+La dirección local aparece en la terminal. Para detener la aplicación, pulsa
+**Ctrl+C**. No es necesario activar el entorno; para que VS Code lo utilice
+también, selecciona `.venv\Scripts\python.exe` con **Python: Select Interpreter**.
+
+La aplicación escucha solo en el propio ordenador. El acceso desde el móvil,
+HTTPS y los permisos de cámara se configurarán y probarán más adelante.
+
+Para comprobar la pantalla inicial:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
 ## Fuera del primer alcance
 
-- Controlar la impresora o cambiar sus ajustes automáticamente.
-- Vigilancia mediante cámara.
-- Integración profunda con Blender.
-- Aprendizaje automático propio.
+Control de impresoras, vigilancia por cámara, integración profunda con Blender
+y aprendizaje automático propio. Sincronización e importación quedan para después.
 
-## Decisiones pendientes
+## Documentación
 
-- Aplicación de escritorio o web.
-- Almacenamiento local o sincronizado.
-- Tecnología y formato de base de datos.
-- Qué metadatos pueden importarse de proyectos 3MF y G-code.
-- Cómo adjuntar y respaldar modelos, fotos y otros archivos grandes.
-
-Estas decisiones se tomarán después de concretar los casos de uso y los
-requisitos de la primera versión.
+- [Flujo de trabajo](docs/workflow.md).
+- [Arquitectura](docs/arquitectura.md): módulos, datos y decisiones pendientes.
+- [Plan de desarrollo](docs/plan-desarrollo.md): fases y validación.
+- [Espacio de trabajo](docs/pyrint3d.code-workspace): agrupa Pyrint3D y la
+  plantilla en carpetas hermanas.
