@@ -1,7 +1,8 @@
 # Arquitectura
 
-Propuesta para uso personal local. La base de Pyrint3D es una aplicación web
-vacía en Python y Streamlit; las funcionalidades descritas siguen pendientes.
+Aplicación personal en Python y Streamlit. El registro de proyectos e intentos
+está implementado; comparación, diagnóstico y despliegue en la nube siguen
+pendientes.
 
 ## Enfoque
 
@@ -12,18 +13,13 @@ complejidad innecesaria. Separar servicios solo ante necesidades medidas.
 ## Interfaz y plantilla
 
 Streamlit se ejecuta en el ordenador y se abre desde el navegador. La base
-actual escucha solo en el propio ordenador. Se busca que más adelante el
-registro también pueda hacerse desde el móvil y permita incorporar fotos
-mediante cámara o selección de archivos. Para acceder desde el móvil, la
-aplicación debe estar en marcha y la conexión debe configurarse de forma segura.
-La cámara del navegador requiere un contexto seguro, normalmente HTTPS, y
-permiso de la persona usuaria. Esto no implica vigilancia continua.
+actual escucha solo en el propio ordenador y permite seleccionar fotos ya
+existentes. El acceso desde móvil y la captura directa por cámara quedan para
+más adelante y requieren configuración segura.
 
-El [espacio de trabajo](pyrint3d.code-workspace) agrupa este proyecto y
-`streamlit-template` como carpetas hermanas. La pantalla inicial reutiliza el
-componente de distribución y el tema de la plantilla. Esta se instala como
-dependencia local; compartir espacio de trabajo no la instala por sí solo y los
-cambios en la plantilla requieren reinstalarla y reiniciar la aplicación.
+El [workspace común](../../apps.code-workspace) agrupa las aplicaciones y sus
+repositorios de datos y soporte. `streamlit-template` se instala como dependencia
+local; incluirlo en el workspace no lo instala por sí solo.
 
 ## Módulos
 
@@ -37,19 +33,19 @@ cambios en la plantilla requieren reinstalarla y reiniciar la aplicación.
 
 ## Datos esenciales
 
-- Un proyecto agrupa intentos y puede marcar uno como referencia.
+- Un proyecto agrupa intentos; marcar uno como referencia queda pendiente.
 - Cada intento conserva ajustes, unidades y una instantánea de impresora/material;
   editar catálogos no altera el historial.
 - Son obligatorios el nombre del proyecto y la impresora y el material del intento.
-- La evaluación recoge resultado, notas y problemas; los adjuntos referencian archivos.
-- El diagnóstico conserva contexto, origen e incertidumbre de sus hipótesis.
-- Una prueba vincula el cambio previsto, el nuevo intento y su conclusión.
+- Cada intento recoge resultado y notas; los adjuntos referencian archivos.
+- El diagnóstico y la vinculación de pruebas quedan pendientes.
 - Distinguir datos desconocidos de cero; usar identificadores estables y migraciones.
 
 ## Código y dependencias
 
-La base actual está en `app.py`. Esta estructura es orientativa para cuando
-crezca la aplicación:
+El arranque está en `app.py`; `pyrint3d/registro.py` contiene el modelo y las
+operaciones, `pyrint3d/interfaz.py` la interfaz, y `pyrint3d/copias.py` las
+copias. Esta estructura adicional es orientativa para cuando crezca la aplicación:
 
 ```text
 src/
@@ -96,25 +92,25 @@ transacción única.
 | Repositorio Git de datos, compartido o por aplicación | Versionado y separación del código | Sincronización y conflictos; Git no es copia independiente |
 | Almacenamiento remoto de objetos | Adecuado para fotos y modelos | Requiere servicio, control de acceso y copia de metadatos |
 
-Una carpeta dentro del proyecto **no implica** subirla a Git. Git puede versionar
-CSV, pero las fotos y modelos grandes requieren otra estrategia: GitHub
+Git puede versionar registros y archivos, pero las fotos y modelos grandes
+aumentan su historial: GitHub
 [limita el tamaño de archivos](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
 
-**Dirección a evaluar:** datos separados por aplicación y operaciones comunes
-solo si se identifica reutilización real; los esquemas y reglas siguen siendo
-propios de cada aplicación. Un paquete común no exige un único repositorio de
-datos ni cambiar `spoty-data`. CSV facilita inspección; SQLite simplifica
-relaciones y transacciones locales. Aún no se ha elegido entre ellos.
+**Decisión actual:** `data-core` comparte operaciones, no datos ni modelos.
+Spoty conserva sus CSV; su lectura y escritura compartidas son optativas y aún
+no están activadas.
 
-Los datos deben ser privados o cifrados. Un repositorio privado restringe acceso,
-pero no equivale a cifrado con claves propias. Cifrar también implica proteger
-las claves y conservar una forma de recuperación; perderlas puede impedir
-restaurar los datos. No publicar datos o fotos hasta acordar protección,
-ubicación y permisos. La copia debe incluir metadatos y archivos y guardarse
-aparte; Git por sí solo no garantiza recuperación.
+La interfaz de Pyrint3D sigue usando Git privado **sin cifrado propio** y
+adjuntos de hasta 20 MiB. Su ZIP cubre solo ese sistema y admite hasta 64 MiB.
+La nueva API, independiente de la interfaz, cifra los proyectos en Git y los
+adjuntos grandes en una carpeta local; conserva un diario cifrado para recuperar
+publicaciones inciertas. Necesita una copia independiente, no incluida en el ZIP.
 
-Pendiente: formato y ubicación, privacidad/cifrado, copias, adjuntos, borrado y
-acceso móvil. Referencias: [SQLite](https://sqlite.org/whentouse.html) y
-[HTTPS en Streamlit](https://docs.streamlit.io/develop/concepts/configuration/https-support).
+La publicación y recuperación incierta pasaron una prueba sintética en una rama
+privada temporal. No se han probado datos reales ni restauración; Git no
+sustituye una copia.
+
+Pendiente: distribución de dependencias en Cloud, permisos reales, copia y
+restauración reales, borrado y acceso móvil. Referencia: [HTTPS en Streamlit](https://docs.streamlit.io/develop/concepts/configuration/https-support).
 
 Prioridades y validación: [plan de desarrollo](plan-desarrollo.md).

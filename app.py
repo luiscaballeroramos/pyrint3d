@@ -2,13 +2,15 @@ import streamlit as st
 
 from streamlit_template import Layout, render_layout
 
+from pyrint3d.interfaz import render
+
 
 def render_header() -> None:
     st.title("Pyrint3D")
 
 
 def render_content() -> None:
-    st.caption("Aplicación en preparación.")
+    render()
 
 
 def main() -> None:

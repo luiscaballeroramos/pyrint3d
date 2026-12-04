@@ -1,1 +1,3 @@
 ..\streamlit-template
+data-core[github,crypto] @ git+https://github.com/luiscaballeroramos/data-core.git@f3ec756e8ffeaa91b5274f285f78477b611d40a4
+Pillow>=9.2
